@@ -105,3 +105,26 @@ jobs:
       - name: Проверить, что страница отвечает
         run: |
           curl -fsS --retry 5 --retry-delay 3 --max-time 20 https://iloyou.ibuildrun.ru/ | grep -q 'NovaSkill'
+
+  pages:
+    name: GitHub Pages
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: landing
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
