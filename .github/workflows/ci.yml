@@ -1,0 +1,107 @@
+name: CI / deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Тесты и проверки
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            bot/package-lock.json
+
+      - name: Установить зависимости
+        run: |
+          npm ci
+          npm --prefix bot ci
+
+      - name: Юнит-тесты бота (node:test)
+        run: npm --prefix bot test
+
+      - name: Проверка данных, цифр и требований лендинга
+        run: npm run test:data
+
+      - name: Установить Chromium для Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E лендинга — интерактивы, 1440 и 360, доступность
+        run: npm run test:e2e
+
+  deploy:
+    name: Деплой на хостинг
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Настроить SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Лендинг → хостинг (rsync)
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          LANDING_PATH: ${{ secrets.LANDING_PATH }}
+        run: |
+          set -euo pipefail
+          rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            landing/ "$SSH_USER@$SSH_HOST:$LANDING_PATH/"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
+            "chmod -R u+rwX,go+rX '$LANDING_PATH'"
+
+      - name: Бот → хостинг, env, зависимости, PM2
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          BOT_PATH: ${{ secrets.BOT_PATH }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GOOGLE_APPS_SCRIPT_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_URL }}
+          GOOGLE_APPS_SCRIPT_SECRET: ${{ secrets.GOOGLE_APPS_SCRIPT_SECRET }}
+        run: |
+          set -euo pipefail
+          rsync -az --delete \
+            --exclude 'node_modules' --exclude '.env' --exclude 'data' --exclude 'test' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            bot/ "$SSH_USER@$SSH_HOST:$BOT_PATH/"
+          {
+            echo "TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN"
+            echo "GOOGLE_APPS_SCRIPT_URL=$GOOGLE_APPS_SCRIPT_URL"
+            echo "GOOGLE_APPS_SCRIPT_SECRET=$GOOGLE_APPS_SCRIPT_SECRET"
+            echo "GOOGLE_SHEET_NAME=Задача 2"
+            echo "TIMEZONE=Asia/Yekaterinburg"
+          } | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
+            "cat > '$BOT_PATH/.env' && chmod 600 '$BOT_PATH/.env'"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
+            "set -e; export PATH=\$HOME/.nvm/versions/node/v24.22.3/bin:\$PATH; cd '$BOT_PATH'; npm ci --omit=dev --no-audit --no-fund; pm2 startOrReload ecosystem.config.cjs --only novaskill-bot --update-env || pm2 start ecosystem.config.cjs --only novaskill-bot; pm2 save; sleep 4; node src/check-sheets.js"
+
+      - name: Проверить, что страница отвечает
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 --max-time 20 https://iloyou.ibuildrun.ru/ | grep -q 'NovaSkill'
