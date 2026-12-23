@@ -72,7 +72,7 @@ jobs:
           LANDING_PATH: ${{ secrets.LANDING_PATH }}
         run: |
           set -euo pipefail
-          rsync -az --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+          rsync -az --delete --exclude 'cases/' -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             landing/ "$SSH_USER@$SSH_HOST:$LANDING_PATH/"
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
             "chmod -R u+rwX,go+rX '$LANDING_PATH'"
