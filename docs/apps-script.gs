@@ -1,6 +1,6 @@
 /**
  * NovaSkill · Telegram — Google Sheets «Задача 2»
- * Bound to the test-assignment spreadsheet. Web App: doPost (append/state), doGet (health).
+ * Bound to the NovaSkill spreadsheet. Web App: doPost (append/state), doGet (health).
  * The Node bot sends a shared secret; the sheet is the database.
  */
 const SHEET_NAME = 'Задача 2';
