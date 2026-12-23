@@ -44,11 +44,11 @@ async function step(name, fn) {
   try {
     await fn();
     passed++;
-    console.log(`  ✓ ${name}`);
+    console.log(`  OK   ${name}`);
   } catch (err) {
     failed++;
     failures.push({ name, err });
-    console.error(`  ✗ ${name}\n      ${String(err.message || err).split('\n').slice(0, 4).join('\n      ')}`);
+    console.error(`  FAIL ${name}\n      ${String(err.message || err).split('\n').slice(0, 4).join('\n      ')}`);
   }
 }
 
