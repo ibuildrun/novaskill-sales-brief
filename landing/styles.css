@@ -573,9 +573,7 @@ img, svg {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.ticker.is-paused .ticker-track,
-.ticker:hover .ticker-track,
-.ticker:focus-within .ticker-track {
+.ticker.is-paused .ticker-track {
   animation-play-state: paused;
 }
 .ticker-toggle {
