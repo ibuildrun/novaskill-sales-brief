@@ -165,9 +165,15 @@ ok('body is anchor #top', /<body id="top">/.test(html));
 ok('no placeholder text', !/lorem ipsum|TODO|FIXME/i.test(html + app + css));
 
 // --- no forbidden or internal data ------------------------------------------
-const secrets = /(?<!\d)\d{8,10}:[A-Za-z0-9_-]{30,}/;
+// Только обобщённые сигнатуры: конкретные значения в репозиторий не попадают.
+const secretPatterns = [
+  /(?<!\d)\d{8,10}:[A-Za-z0-9_-]{30,}/, // Telegram bot token
+  /AKfycbx[A-Za-z0-9_-]{20,}/, // Apps Script web app URL
+  /(?:SSH_PASSWORD|ISP_PASSWORD|APPS_SCRIPT_SECRET|TELEGRAM_BOT_TOKEN)\s*[:=]\s*['"]?[^\s'"<]{3,}/i, // env assignment
+];
 const docsText = readdirSync(path.join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => read('docs/' + f)).join('\n') + read('README.md') + read('landing/index.html');
-ok('no real credentials or server secrets in repo', !secrets.test(docsText + app + css));
+const scanText = docsText + app + css + read('scripts/check-data.mjs');
+ok('no real credentials or server secrets in repo', !secretPatterns.some((re) => re.test(scanText)));
 ok('product-facing docs do not call the project a test assignment', !/тестово[еы][а-я]*\s+задани|LENIVINS/i.test(docsText));
 ok('landing does not call itself a test assignment', !/тестово[еы][а-я]*\s+задани/i.test(html));
 
