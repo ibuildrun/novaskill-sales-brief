@@ -115,7 +115,7 @@ try {
     assert.match(await t.text('.hero-stats'), /64,4 ч/);
   });
 
-  await step('переключатель периода: июнь → июль → август, KPI/график/ARIA', async () => {
+  await step('переключатель периода: июнь — июль — август, KPI/график/ARIA', async () => {
     await page.locator('.segmented [data-period="june"]').click();
     await page.waitForTimeout(150);
     assert.equal(await t.text('[data-kpi="warm"]'), '92');
@@ -146,7 +146,7 @@ try {
     assert.match(await t.text('#period-insight'), /Август: 176 тёплых контактов в день, \+91% к июню/);
   });
 
-  await step('переключатель воронки: тёплые ↔ горячие, цифры, ширины, подписи', async () => {
+  await step('переключатель воронки: тёплые и горячие, цифры, ширины, подписи', async () => {
     assert.equal(await t.text('#funnel-end'), '7');
     assert.equal(await t.text('#funnel-perday'), '12,3');
     assert.deepEqual(await t.values('.funnel-row .funnel-num strong'), ['100', '64', '18', '7']);
@@ -172,7 +172,7 @@ try {
     assert.deepEqual(await t.values('.funnel-row .funnel-num strong'), ['100', '64', '18', '7']);
   });
 
-  await step('слайдер: 7 → баланс, 6 → дефицит, 9/35 → резерв; пересчёт нагрузки', async () => {
+  await step('слайдер: 7 — баланс, 6 — дефицит, 9/35 — резерв; пересчёт нагрузки', async () => {
     assert.equal(await t.text('#managers-out'), '7');
     assert.equal(await t.text('#calc-status'), 'БАЛАНС');
     assert.equal(await t.text('#calc-load'), '6,9');

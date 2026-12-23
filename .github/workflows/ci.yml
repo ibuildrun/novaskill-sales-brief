@@ -65,7 +65,7 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Лендинг → хостинг (rsync)
+      - name: Лендинг — хостинг (rsync)
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -77,7 +77,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
             "chmod -R u+rwX,go+rX '$LANDING_PATH'"
 
-      - name: Бот → хостинг, env, зависимости, PM2
+      - name: Бот — хостинг, env, зависимости, PM2
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
