@@ -484,7 +484,7 @@ zs["I2"] = "Каждое сообщение с email добавляет стро
 style(zs, "I2", size=10, color=MUTED, wrap=True)
 zs["I4"] = "Записей:"
 style(zs, "I4", bold=True, size=10, color=MUTED)
-zs["J4"] = "=COUNTA(C2:C)"
+zs["J4"] = "=COUNT(A2:A)"
 style(zs, "J4", bold=True, size=12, color=INK, bg=LIME_SOFT, h="center")
 zs.freeze_panes = "A2"
 zs.auto_filter.ref = "A1:G3"

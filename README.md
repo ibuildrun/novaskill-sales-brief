@@ -16,7 +16,7 @@ Telegram-бот в Google Таблицу.
 | **Telegram-бот** | https://t.me/iloyou820_bot |
 | **Google Таблица** | https://docs.google.com/spreadsheets/d/1ANsBMw6eBpSw-4CU2Puqb_T38Us7estESXGGpm_yFHg/edit |
 | **Исходный код** | этот репозиторий |
-| **Документы** | [бриф и исходные данные](docs/brief.md) · [вывод и расчёт](docs/solution.md) · [бот](docs/bot.md) · [деплой](docs/deploy.md) · [материалы для передачи](docs/submission.md) |
+| **Документы** | [бриф и исходные данные](docs/brief.md) · [вывод и расчёт](docs/solution.md) · [бот](docs/bot.md) · [деплой](docs/deploy.md) · [материалы для передачи](docs/submission.md) · [QA-ревью](docs/qa-review.md) |
 
 ![Hero](docs/screenshots/desktop-hero.jpg)
 
@@ -88,7 +88,7 @@ npm test
 landing/            статичный лендинг: index.html, styles.css, app.js, assets/
 bot/                Telegram-бот: grammy, Apps Script / Google Sheets API / локальный xlsx-стор, 140 тестов
 scripts/            check-data.mjs (данные/требования), e2e.mjs (браузерная проверка), build-xlsx.py
-docs/               brief.md, solution.md, bot.md, deploy.md, submission.md, screenshots/
+docs/               brief.md, solution.md, bot.md, deploy.md, submission.md, qa-review.md, apps-script.gs, screenshots/
 deliverables/       bot-avatar.png, копия книги Excel для локального просмотра
 .github/workflows/  ci.yml — тесты, деплой, GitHub Pages
 ```
@@ -102,7 +102,7 @@ deliverables/       bot-avatar.png, копия книги Excel для лока�
 
 ## Фактическое время и AI-инструменты
 
-- **Время работы**: {{TIME}}
+- **Время работы**: 1 ч 55 мин · 24.12.2026, 00:05–02:00 (Asia/Yekaterinburg)
 - **Инструменты**: DeepSeek Harness + DeepSeek-V4.1-Flash (агентное ядро: исследование, дизайн, код, тексты, проверки), Playwright (визуальная и e2e-проверка), Node.js 26 (тесты, бот), Python/openpyxl (локальная книга), Google Apps Script (приём записей в таблицу), macOS `say` + `ffmpeg` (скринкасты проектов).
 
 ## Что бы я добавил следующим шагом
