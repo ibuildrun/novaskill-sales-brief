@@ -123,7 +123,7 @@ test('assertGoogleConfig требует ID таблицы и ключ серви
   );
 });
 
-test('selectStore: local → xlsx; URL Apps Script → appsscript; иначе → google', () => {
+test('selectStore: local — xlsx; URL Apps Script — appsscript; иначе — google', () => {
   const url = 'https://script.google.com/macros/s/ABC/exec';
   assert.equal(selectStore({}), 'google');
   assert.equal(selectStore({ STORE: 'local', GOOGLE_APPS_SCRIPT_URL: url }), 'local');

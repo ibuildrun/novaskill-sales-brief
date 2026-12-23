@@ -23,7 +23,7 @@ test('createStore: по умолчанию отдаёт GoogleSheetsStore', () =
   assert.equal(store.spreadsheetId, 'spreadsheet-1');
 });
 
-test('createStore: GOOGLE_APPS_SCRIPT_URL → AppsScriptStore', () => {
+test('createStore: GOOGLE_APPS_SCRIPT_URL выбирает AppsScriptStore', () => {
   const url = 'https://script.google.com/macros/s/ABC/exec';
   const store = createStore(loadConfig({ GOOGLE_APPS_SCRIPT_URL: url, GOOGLE_APPS_SCRIPT_SECRET: 's3cret' }));
   assert.ok(store instanceof AppsScriptStore);

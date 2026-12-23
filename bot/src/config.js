@@ -9,7 +9,7 @@ export const DEFAULT_LOCAL_XLSX = path.join(BOT_DIR, 'data', 'task2-demo.xlsx');
 // Относительные пути в .env считаются от каталога bot/, а не от текущей папки запуска.
 const fromBotDir = (value) => (value ? path.resolve(BOT_DIR, value.trim()) : '');
 
-// Выбор хранилища: STORE=local → xlsx; иначе URL Apps Script → appsscript; иначе сервисный аккаунт.
+// Выбор хранилища: STORE=local — xlsx; иначе при URL Apps Script — appsscript; иначе — сервисный аккаунт.
 export function selectStore(env = process.env) {
   const requested = (env.STORE ?? '').trim().toLowerCase();
   if (requested === 'local') return 'local';

@@ -12,6 +12,14 @@ import { HEADER } from './constants.js';
 const DEFAULT_MESSAGES = ['мария@example.com', 'второй@example.com, третий@example.com'];
 const DEMO_SENDER = { chatId: 100001, userId: 100001, username: 'demo_user' };
 
+function plain(html) {
+  return html
+    .replace(/<[^>]+>/g, '')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+}
+
 function displayPath(filePath) {
   const relative = path.relative(path.join(BOT_DIR, '..'), filePath);
   return relative && !relative.startsWith('..') ? relative : filePath;
@@ -36,7 +44,7 @@ export async function runDemo({ messages, filePath, sheetName, timezone, log = c
     });
     log('');
     log(`Сообщение ${index + 1}: ${text}`);
-    log(`Бот: ${reply}`);
+    log(`Бот: ${plain(reply.text)}`);
   }
 
   // Контрольное чтение файла напрямую через exceljs — уже без XlsxStore.

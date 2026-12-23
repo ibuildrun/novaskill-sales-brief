@@ -31,8 +31,11 @@ test('runDemo: два сообщения, три email — ответы бота
   assert.equal(existsSync(filePath), true);
 
   const text = logs.join('\n');
-  assert.match(text, /Бот: Записал: мария@example\.com\. В листе «Задача 2» теперь 1 запись\./);
-  assert.match(text, /Бот: Записал: второй@example\.com, третий@example\.com\. В листе «Задача 2» теперь 3 записи\./);
+  assert.match(text, /Бот: Записал: мария@example\.com\nСтрока № 1\.\n\nВ листе «Задача 2» теперь 1 запись\./);
+  assert.match(
+    text,
+    /Бот: Записал 2 адреса\nвторой@example\.com — № 2\nтретий@example\.com — № 3\n\nВ листе «Задача 2» теперь 3 записи\./,
+  );
   assert.match(text, /Записей: 3/);
 
   const workbook = new ExcelJS.Workbook();

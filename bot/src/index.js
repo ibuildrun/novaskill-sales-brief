@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-import { Bot } from 'grammy';
 import { loadDotEnv } from './load-env.js';
 import { loadConfig, assertBaseConfig, assertGoogleConfig, assertTelegramConfig } from './config.js';
 import { createStore } from './store-factory.js';
-import { createMessageHandler } from './handler.js';
-import { toIncomingMessage } from './telegram.js';
+import { createBotApp } from './app.js';
 
 loadDotEnv();
 
@@ -16,17 +14,7 @@ async function main() {
 
   const store = createStore(config);
   const { total } = await store.init();
-  const handleMessage = createMessageHandler({ store, sheetName: config.sheetName });
-
-  const bot = new Bot(config.telegramBotToken);
-  // Текст сообщения и подпись к медиа — оба могут содержать email.
-  bot.on(['message:text', 'message:caption'], async (ctx) => {
-    const reply = await handleMessage(toIncomingMessage(ctx.message));
-    await ctx.reply(reply);
-  });
-  bot.catch((error) => {
-    console.error('Ошибка обработки обновления Telegram:', error.error ?? error);
-  });
+  const bot = createBotApp({ token: config.telegramBotToken, store, sheetName: config.sheetName });
 
   if (config.store === 'local') {
     console.log(`Хранилище: локальный файл ${config.localXlsxPath}`);
