@@ -100,8 +100,8 @@ ok('capacity 64.4', near(9.2 * 7, 64.4, 0.01));
 ok('utilisation 75%', Math.round((48 / 64.4) * 100) === 75);
 ok('fact capacity 57', Math.round(9.2 * 6.2) === 57);
 ok('fact utilisation 84%', Math.round((48 / 57.04) * 100) === 84);
-ok('evening warm 113', Math.round(176 * 0.64) === 113);
-ok('evening per hour 28', Math.round((176 * 0.64) / 4) === 28);
+ok('evening all 124', Math.round(194 * 0.64) === 124);
+ok('evening per hour 31', Math.round((194 * 0.64) / 4) === 31);
 ok('forecast october 335', Math.round(176 * 1.38 * 1.38) === 335);
 
 for (const key of ['base', 'launch', 'peak']) {

@@ -432,7 +432,7 @@ img, svg {
 .verdict-index {
   font-family: var(--mono);
   font-size: 10.5px;
-  color: rgba(242, 239, 229, 0.45);
+  color: rgba(242, 239, 229, 0.68);
   letter-spacing: 0.08em;
 }
 .verdict-title {

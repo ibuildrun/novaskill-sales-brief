@@ -118,7 +118,7 @@
       const label = FLOW[col.dataset.period];
       col.setAttribute(
         'aria-label',
-        `${label.name}: ${label.total} ${plural(label.total, 'контакт', 'контакта', 'контактов')} в день (${label.warm} тёплых + ${label.hot} горячих). ${active ? 'Показан ' + label.name.toLowerCase() : 'Показать ' + label.name.toLowerCase()}`
+        `${label.name}: ${label.total} ${plural(label.total, 'контакт', 'контакта', 'контактов')} в день — ${label.warm} + ${label.hot}. ${active ? 'Показан ' + label.name.toLowerCase() : 'Показать ' + label.name.toLowerCase()}`
       );
     });
   }

@@ -128,7 +128,7 @@ try {
     assert.equal(await page.locator('.segmented [data-period="august"]').getAttribute('aria-pressed'), 'false');
     assert.equal(await page.locator('.bar-col[data-period="june"]').getAttribute('aria-pressed'), 'true');
     assert.match(await t.text('#chart-summary'), /Выделен июнь/);
-    assert.match(await page.locator('.bar-col[data-period="june"]').getAttribute('aria-label'), /Июнь: 101 контакт в день \(92 тёплых \+ 9 горячих\)/);
+    assert.match(await page.locator('.bar-col[data-period="june"]').getAttribute('aria-label'), /Июнь: 101 контакт в день — 92 \+ 9/);
 
     await page.locator('.segmented [data-period="july"]').click();
     await page.waitForTimeout(150);
