@@ -16,7 +16,7 @@ Telegram-бот в Google Таблицу.
 | **Telegram-бот** | https://t.me/iloyou820_bot |
 | **Google Таблица** | https://docs.google.com/spreadsheets/d/1ANsBMw6eBpSw-4CU2Puqb_T38Us7estESXGGpm_yFHg/edit |
 | **Исходный код** | этот репозиторий |
-| **Документы** | [бриф и исходные данные](docs/brief.md) · [вывод и расчёт](docs/solution.md) · [бот](docs/bot.md) · [деплой](docs/deploy.md) · [материалы для передачи](docs/submission.md) · [QA-ревью](docs/qa-review.md) |
+| **Документы** | [бриф и исходные данные](docs/brief.md) · [вывод и расчёт](docs/solution.md) · [бот](docs/bot.md) · [деплой](docs/deploy.md) · [материалы для передачи](docs/submission.md) · [QA-ревью](docs/qa-review.md) · [Wiki](https://github.com/ibuildrun/novaskill-sales-brief/wiki) |
 
 ![Hero](docs/screenshots/desktop-hero.jpg)
 
@@ -104,7 +104,7 @@ deliverables/       bot-avatar.png, копия книги Excel для лока�
 
 ## Фактическое время и AI-инструменты
 
-- **Время работы**: 2 ч 30 мин · 24.12.2026, 00:05–02:35 (Asia/Yekaterinburg)
+- **Время работы**: 2 ч 40 мин · 24.12.2026, 00:05–02:45 (Asia/Yekaterinburg)
 - **Инструменты**: DeepSeek Harness + DeepSeek-V4.1-Flash (среда и модель: дизайн, тексты, расчёты, код, проверки), Playwright (визуальная и e2e-проверка), Node.js 26 (тесты, бот), Python/openpyxl (локальная книга), Google Apps Script (приём записей в таблицу), macOS `say` + `ffmpeg` (скринкасты проектов).
 
 ## Что бы я добавил следующим шагом
