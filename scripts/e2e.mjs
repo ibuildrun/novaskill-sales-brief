@@ -321,11 +321,13 @@ try {
     await page.locator('#ticker-toggle').click();
     await page.waitForTimeout(100);
     assert.equal(await ticker.evaluate((el) => el.classList.contains('is-paused')), true);
+    assert.equal(await ticker.locator('.ticker-track').evaluate((el) => getComputedStyle(el).animationPlayState), 'paused');
     assert.equal((await t.text('#ticker-toggle')).toLowerCase(), 'продолжить');
     assert.equal(await page.locator('#ticker-toggle').getAttribute('aria-pressed'), 'true');
     await page.locator('#ticker-toggle').click();
     await page.waitForTimeout(100);
     assert.equal(await ticker.evaluate((el) => el.classList.contains('is-paused')), false);
+    assert.equal(await ticker.locator('.ticker-track').evaluate((el) => getComputedStyle(el).animationPlayState), 'running');
     assert.equal((await t.text('#ticker-toggle')).toLowerCase(), 'пауза');
   });
 

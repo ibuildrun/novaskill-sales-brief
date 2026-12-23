@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Static data / copy / requirement checks for the landing. No browser needed.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -166,7 +166,10 @@ ok('no placeholder text', !/lorem ipsum|TODO|FIXME/i.test(html + app + css));
 
 // --- no forbidden or internal data ------------------------------------------
 const secrets = /(?<!\d)\d{8,10}:[A-Za-z0-9_-]{30,}/;
-ok('no real credentials or server secrets in repo', !secrets.test(html + app + css + read('docs/brief.md')));
+const docsText = readdirSync(path.join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => read('docs/' + f)).join('\n') + read('README.md') + read('landing/index.html');
+ok('no real credentials or server secrets in repo', !secrets.test(docsText + app + css));
+ok('product-facing docs do not call the project a test assignment', !/тестово[еы][а-я]*\s+задани|LENIVINS/i.test(docsText));
+ok('landing does not call itself a test assignment', !/тестово[еы][а-я]*\s+задани/i.test(html));
 
 console.log(`\nПроверка данных и требований: ${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
