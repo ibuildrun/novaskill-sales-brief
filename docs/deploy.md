@@ -21,7 +21,7 @@ Workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 
 1. `npm ci` (Playwright) + `npm --prefix bot ci`.
 2. `npm --prefix bot test` — 140 unit-тестов (node:test).
-3. `npm run test:data` — 144 проверки: цифры, формулы, обязательные интерактивы, копирайт, отсутствие секретов.
+3. `npm run test:data` — 146 проверок: цифры, формулы, обязательные интерактивы, копирайт, отсутствие секретов.
 4. `npx playwright install --with-deps chromium` → `npm run test:e2e` — 16 сценариев на 1440 и 360.
 
 **Job `deploy`** (только push в `main`, после зелёного `test`):

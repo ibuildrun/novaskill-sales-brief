@@ -2,7 +2,7 @@
   "name": "novaskill-sales-brief",
   "version": "1.0.0",
   "private": true,
-  "description": "Тестовое задание LENIVINS.AI: интерактивный лендинг-отчёт NovaSkill и Telegram-бот → Google Sheets",
+  "description": "NovaSkill Sales Brief — интерактивный отчёт о собственном отделе продаж и Telegram-бот, который складывает email в Google Sheets",
   "scripts": {
     "serve": "python3 -m http.server 4173 --directory landing --bind 127.0.0.1",
     "test": "npm run test:data && npm run test:bot",

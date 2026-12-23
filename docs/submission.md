@@ -1,4 +1,4 @@
-# Материалы для сдачи
+# Материалы для передачи
 
 ## Ссылки
 
@@ -8,7 +8,7 @@
 | Исходный код | https://github.com/ibuildrun/novaskill-sales-brief |
 | Telegram-бот (Задача 2) | https://t.me/iloyou820_bot |
 | Google Таблица (лист «Задание №1» + «Задача 2») | https://docs.google.com/spreadsheets/d/1ANsBMw6eBpSw-4CU2Puqb_T38Us7estESXGGpm_yFHg/edit |
-| ТЗ и методика | [`docs/brief.md`](brief.md), [`docs/solution.md`](solution.md) |
+| Бриф и методика | [`docs/brief.md`](brief.md), [`docs/solution.md`](solution.md) |
 
 ## Краткий вывод (2–4 предложения)
 
@@ -51,9 +51,9 @@
 3. Нажать **«Показать рекомендацию»** → модальное окно с «почему» и планом; закрыть Esc / крестиком / кликом по фону.
 4. Написать боту **@iloyou820_bot** любой email (например `test@example.com`) → строка появится на листе **«Задача 2»** Google Таблицы; `/last` покажет последние 5 записей.
 
-## Для анкеты Яндекс.Форм
+## Для анкеты
 
-Вопрос «Оставьте ссылку на выполнение тестового задания и чат бот»:
+Поле «Ссылка на проект и чат-бот»:
 
 ```
 Лендинг: https://iloyou.ibuildrun.ru
@@ -62,5 +62,4 @@ Google Таблица: https://docs.google.com/spreadsheets/d/1ANsBMw6eBpSw-4CU2
 Исходный код: https://github.com/ibuildrun/novaskill-sales-brief
 ```
 
-Остальные поля анкеты (ФИО, резюме, Telegram, часы, образование, опыт, AI-инструменты) — факты о кандидате,
-их заполняет кандидат. Кейсы проектов и скринкасты — в каталоге `screencasts/` (вне репозитория).
+Остальные поля (ФИО, резюме, Telegram, часы, образование, опыт, AI-инструменты) заполняет автор. Кейсы проектов и скринкасты — в каталоге `screencasts/`.
